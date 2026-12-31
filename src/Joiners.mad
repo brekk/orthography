@@ -1,30 +1,26 @@
-import { identity } from "Function"
-import { always, ifElse } from "Function"
+import { always, identity, ifElse } from "Function"
 import List from "List"
 import { join, toLower, toUpper } from "String"
 
 // import PB from "PartyBus"
-
 import {
   capitalize,
 } from "@/String"
 
-
-
 export type Fusion
   = Fusion(
-    // name
-    String,
-    // delimiter
-    String,
-    // format a
-    String -> String,
-    // format z
-    String -> String,
+  // name
+  String,
+  // delimiter
+  String,
+  // format a
+  String -> String,
+  // format z
+  String -> String,
   )
 
 structure :: Fusion -> List String -> String
-export structure = (ptrn, strs) => where(#[ptrn, strs]) {
+export structure = (ptrn, strs) => where (#[ptrn, strs]) {
   #[Fusion(name, delim, formatA, formatZ), [a, ...z]] =>
     do {
       // tag = PB.tagWithScope("ortho", ["join", name])
@@ -48,7 +44,6 @@ export structure = (ptrn, strs) => where(#[ptrn, strs]) {
     ""
 }
 // ▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚▚ FUSION PATTERNS
-
 
 export camel = Fusion(
   "camel",

@@ -14,8 +14,6 @@ import {
 } from "@/Orthography"
 import S from "@/Splitters"
 
-
-
 camelConstant = translate(Reversible(Pair(S.camel, J.camel), pairs.constant))
 dotKebab = translate(bidi(pairs.dot, pairs.kebab))
 pascalSentence = translate(bidi(pairs.pascal, pairs.sentence))
@@ -66,7 +64,6 @@ report(
   "translate - train to pascalSnake",
   [#["Always-be-closing", "Always_Be_Closing"], #["", ""]],
 )
-
 
 report(snakePath(true), "translate - snake to path", [#["a_b_c", "a/b/c"], #["", ""]])
 

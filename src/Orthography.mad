@@ -6,8 +6,6 @@ import J from "@/Joiners"
 import P from "@/Pairs"
 import S from "@/Splitters"
 
-
-
 export Pair = P.Pair
 export Reversible = P.Reversible
 export bidi = P.bidi
@@ -33,7 +31,6 @@ export pairs = {
 
 export validInput = P.validInput
 export validatePair = P.validate
-
 
 export structure = J.structure
 export set = {
@@ -71,7 +68,7 @@ export convert = (split, join, x) => pipe(
 )(x)
 
 translate :: Reversible -> Boolean -> String -> String
-export translate = (t, dir, x) => where(t) {
+export translate = (t, dir, x) => where (t) {
   P.Reversible(P.Pair(aSplit, aJoin), P.Pair(bSplit, bJoin)) =>
     (dir ? convert(aSplit, bJoin) : convert(bSplit, aJoin))(x)
 }

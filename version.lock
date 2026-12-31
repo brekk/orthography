@@ -1,5 +1,5 @@
 {
-  "buildHash": "2b38e51d1b006c54f92b5a2fef5ced0d",
+  "buildHash": "00941d456605afffc5b908b6f1c0c1cc",
   "jsApi": {
     "apiAliases": {},
     "apiInstances": [],
@@ -27,6 +27,12 @@
        "src/Joiners.mad#structure": "Fusion -> List String -> String",
        "src/Joiners.mad#train": "Fusion",
        "src/Log.mad#env": "(Show a, Show b, Show c, Show d, Show e, Show f) => { convert :: String -> c -> c, detail :: String -> a -> a, info :: String -> b -> b, orthography :: String -> f -> f, pairs :: String -> e -> e, pairsValidate :: String -> d -> d }",
+       "src/Log.mad#jsonConvert": "Json a => String -> a -> a",
+       "src/Log.mad#jsonDetail": "Json a => String -> a -> a",
+       "src/Log.mad#jsonInfo": "Json a => String -> a -> a",
+       "src/Log.mad#jsonOrthography": "Json a => String -> a -> a",
+       "src/Log.mad#jsonPairs": "Json a => String -> a -> a",
+       "src/Log.mad#jsonPairsValidate": "Json a => String -> a -> a",
        "src/Log.mad#tags": "{ convert :: Tag, detail :: Tag, info :: Tag, orthography :: Tag, pairs :: Tag, pairsValidate :: Tag }",
        "src/Log.mad#tapped": "(Show a, Show b, Show c, Show d, Show e, Show f) => { convert :: String -> (g -> c) -> g -> g, detail :: String -> (h -> a) -> h -> h, info :: String -> (i -> b) -> i -> i, orthography :: String -> (j -> f) -> j -> j, pairs :: String -> (k -> e) -> k -> k, pairsValidate :: String -> (l -> d) -> l -> l }",
        "src/Pairs.mad#bidi": "Pair -> Pair -> Reversible",
@@ -57,7 +63,6 @@
        "src/Splitters.mad#splitCapitals": "String -> String -> List String",
        "src/Splitters.mad#train": "Fission",
        "src/String.mad#capitalize": "String -> String",
-       "src/String.mad#sliceToEnd": "Integer -> String -> String",
        "src/String.mad#uncapitalize": "String -> String",
        "structure": "Fusion -> List String -> String",
        "translate": "Reversible -> Boolean -> String -> String",
@@ -102,6 +107,12 @@
        "src/Joiners.mad#structure": "Fusion -> List String -> String",
        "src/Joiners.mad#train": "Fusion",
        "src/Log.mad#env": "(Show a, Show b, Show c, Show d, Show e, Show f) => { convert :: String -> c -> c, detail :: String -> a -> a, info :: String -> b -> b, orthography :: String -> f -> f, pairs :: String -> e -> e, pairsValidate :: String -> d -> d }",
+       "src/Log.mad#jsonConvert": "Json a => String -> a -> a",
+       "src/Log.mad#jsonDetail": "Json a => String -> a -> a",
+       "src/Log.mad#jsonInfo": "Json a => String -> a -> a",
+       "src/Log.mad#jsonOrthography": "Json a => String -> a -> a",
+       "src/Log.mad#jsonPairs": "Json a => String -> a -> a",
+       "src/Log.mad#jsonPairsValidate": "Json a => String -> a -> a",
        "src/Log.mad#tags": "{ convert :: Tag, detail :: Tag, info :: Tag, orthography :: Tag, pairs :: Tag, pairsValidate :: Tag }",
        "src/Log.mad#tapped": "(Show a, Show b, Show c, Show d, Show e, Show f) => { convert :: String -> (g -> c) -> g -> g, detail :: String -> (h -> a) -> h -> h, info :: String -> (i -> b) -> i -> i, orthography :: String -> (j -> f) -> j -> j, pairs :: String -> (k -> e) -> k -> k, pairsValidate :: String -> (l -> d) -> l -> l }",
        "src/Pairs.mad#bidi": "Pair -> Pair -> Reversible",
@@ -132,7 +143,6 @@
        "src/Splitters.mad#splitCapitals": "String -> String -> List String",
        "src/Splitters.mad#train": "Fission",
        "src/String.mad#capitalize": "String -> String",
-       "src/String.mad#sliceToEnd": "Integer -> String -> String",
        "src/String.mad#uncapitalize": "String -> String",
        "structure": "Fusion -> List String -> String",
        "translate": "Reversible -> Boolean -> String -> String",
@@ -150,5 +160,5 @@
        ]
     }
   },
-  "versionHash": "e5d18b4e2c1dc1975775ee385ab41c85"
+  "versionHash": "7663d0c47292d3c50eb71d008ed8a340"
 }

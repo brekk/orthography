@@ -2,7 +2,23 @@ import { report } from "Study"
 
 import S from "@/String"
 
-
-
-report(S.capitalize, "capitalize", [#["", ""], #["awesome", "Awesome"], #["x", "X"]])
-report(S.uncapitalize, "capitalize", [#["", ""], #["Awesome", "awesome"], #["X", "x"], #["x", "x"]])
+report(
+  S.capitalize,
+  "capitalize",
+  [
+    #["", ""],
+    #["awesome", "Awesome"],
+    #["x", "X"],
+    #["X", "X"]
+  ]
+)
+report(
+  S.uncapitalize,
+  "uncapitalize",
+  [
+    #["", ""],
+    #["Awesome", "awesome"],
+    #["X", "x"],
+    #["x", "x"]
+  ]
+)

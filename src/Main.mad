@@ -2,8 +2,6 @@ import IO from "IO"
 
 import { get, set } from "@/Orthography"
 
-
-
 main = () => {
   pipe(
     get.camel,

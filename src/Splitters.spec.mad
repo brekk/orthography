@@ -1,25 +1,54 @@
-import { caseN2, report } from "Study"
+import Study from "study"
 
 import Splitters from "@/Splitters"
 
+destructTest = (fn, sub) => Study.buddy(Splitters.destructure(fn), "destructure", sub)
 
-
-report(
-  caseN2(Splitters.destructure),
-  "destructure",
+camTest = destructTest(Splitters.camel, "Splitters.camel")
+camTest(
   [
-    #[#[Splitters.camel, "oneTwoThree"], ["one", "Two", "Three"]],
-    #[#[Splitters.camel, "one"], ["one"]],
-    #[#[Splitters.camel, ""], []],
-    #[#[Splitters.sentence, "Hey there what's up?"], ["Hey", "there", "what's", "up?"]],
-    #[#[Splitters.pascal, "AlphaBetaGamma"], ["Alpha", "Beta", "Gamma"]],
-    #[#[Splitters.pascalSnake, "Zappa_Moon_Unit"], ["Zappa", "Moon", "Unit"]],
-    #[#[Splitters.pascalSnake, "Frank"], ["Frank"]],
-    #[#[Splitters.snake, "nice_cool_awesome"], ["nice", "cool", "awesome"]],
-    #[#[Splitters.constant, "ZIP_ZOP_ZAP"], ["ZIP", "ZOP", "ZAP"]],
-    #[#[Splitters.path, "sub/directory/nice"], ["sub", "directory", "nice"]],
-    #[#[Splitters.dot, "v0.1.2"], ["v0", "1", "2"]],
-    #[#[Splitters.kebab, "a-b-c"], ["a", "b", "c"]],
-    #[#[Splitters.train, "Ex-Why-Zee"], ["Ex", "Why", "Zee"]],
-  ],
+    #["oneTwoThree", ["one", "Two", "Three"]],
+    #["one", ["one"]],
+    #["", []]
+  ]
 )
+destructTest(
+  Splitters.sentence,
+  "Splitters.sentence",
+  [
+    #[
+      "Hey there what's up?",
+      [
+        "Hey",
+        "there",
+        "what's",
+        "up?"
+      ]
+    ]
+  ]
+)
+destructTest(
+  Splitters.pascal,
+  "Splitters.pascal",
+  [
+    #[
+      "AlphaBetaGamma",
+      [
+        "Alpha",
+        "Beta",
+        "Gamma"
+      ]
+    ]
+  ]
+)
+
+solid_Test = destructTest(Splitters.pascalSnake, "Splitters.pascalSnake")
+
+solid_Test([#["Zappa_Moon_Unit", ["Zappa", "Moon", "Unit"]]])
+solid_Test([#["Frank", ["Frank"]]])
+destructTest(Splitters.snake, "Splitters.snake", [#["nice_cool_awesome", ["nice", "cool", "awesome"]]])
+destructTest(Splitters.constant, "Splitters.constant", [#["ZIP_ZOP_ZAP", ["ZIP", "ZOP", "ZAP"]]])
+destructTest(Splitters.path, "Splitters.path", [#["sub/directory/nice", ["sub", "directory", "nice"]]])
+destructTest(Splitters.dot, "Splitters.dot", [#["v0.1.2", ["v0", "1", "2"]]])
+destructTest(Splitters.kebab, "Splitters.kebab", [#["a-b-c", ["a", "b", "c"]]])
+destructTest(Splitters.train, "Splitters.train", [#["Ex-Why-Zee", ["Ex", "Why", "Zee"]]])

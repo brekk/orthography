@@ -2,8 +2,6 @@ import { caseN2, report } from "Study"
 
 import Joiners from "@/Joiners"
 
-
-
 report(
   caseN2(Joiners.structure),
   "structure",

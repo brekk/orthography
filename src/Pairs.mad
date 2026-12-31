@@ -9,8 +9,6 @@ import Log from "@/Log"
 // import { TAGS } from "@/Log"
 import S from "@/Splitters"
 
-
-
 // export type ReversiblePair = Reversible | Irreversible
 export type Pair = Pair(Fission, Fusion)
 export type Reversible = Reversible(Pair, Pair)
@@ -27,7 +25,7 @@ export snake = Pair(S.snake, J.snake)
 export space = Pair(S.space, J.space)
 export train = Pair(S.train, J.train)
 validInput :: Pair -> String -> Boolean
-export validInput = (p, x) => where(p) {
+export validInput = (p, x) => where (p) {
   Pair(split, join) =>
     pipe(
       S.destructure(split),
@@ -37,14 +35,13 @@ export validInput = (p, x) => where(p) {
     )(x)
 }
 validate :: Reversible -> String -> Boolean
-export validate = (rev, x) => where(rev) {
+export validate = (rev, x) => where (rev) {
   Reversible(Pair(split, join), Pair(split2, join2)) =>
-    where(#[split, join, split2, join2]) {
-      #[
-        S.Fission(splitName, _, _),
-        J.Fusion(joinName, _, _, _),
-        S.Fission(split2Name, _, _),
-        J.Fusion(join2Name, _, _, _),
+    where (#[split, join, split2, join2]) {
+      #[S.Fission(splitName, _, _),
+      J.Fusion(joinName, _, _, _),
+      S.Fission(split2Name, _, _),
+      J.Fusion(join2Name, _, _, _),
       ] =>
         pipe(
           S.destructure(split),

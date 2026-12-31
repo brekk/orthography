@@ -1,24 +1,18 @@
 import { reject } from "List"
 import String from "String"
 
-
-
-// import PB from "PartyBus"
-
-
-
 export type Fission
   = Fission(
-    // name
-    String,
-    // delimiter
-    String,
-    // breaker
-    String -> String -> List String,
+  // name
+  String,
+  // delimiter
+  String,
+  // breaker
+  String -> String -> List String,
   )
 
 destructure :: Fission -> String -> List String
-export destructure = (prtn, str) => where(prtn) {
+export destructure = (prtn, str) => where (prtn) {
   Fission(name, delim, breaker) =>
     do {
       // tag = PB.tagWithScope("ortho", ["split", name])
@@ -35,12 +29,11 @@ export destructure = (prtn, str) => where(prtn) {
 
 _split = Fission($, $, String.split)
 
-
 export space = _split("space", " ")
 export sentence = _split("sentence", " ")
 
 export splitCapitals = (d, xs) => pipe(
-  String.replace("([A-Z])", `${d}$1`),
+  String.replace("([A-Z])", d ++ "$1"),
   String.trim,
   String.split(d),
 )(xs)
